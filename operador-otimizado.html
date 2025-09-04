@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roteiro de Atendimento - Operador</title>
+  <link rel="icon" type="image/png" href="img/operador-de-telemarketing.png">
+  
+  <!-- CSS otimizado para performance com 300+ usuários -->
+  <style>
+    /* Variáveis CSS simplificadas */
+    :root {
+      --bg-dark: #0f1113;
+      --bg-light: #ffffff;
+      --text-dark: #f5f7fa;
+      --text-light: #2c2c2c;
+      --accent: #ff5722;
+      --accent-hover: #e64a19;
+      --border: rgba(255, 87, 34, 0.3);
+      --shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    /* Reset e base otimizados */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      background: var(--bg-dark);
+      color: var(--text-dark);
+      transition: none; /* Remove transições desnecessárias */
+    }
+
+    body[data-theme="light"] {
+      background: var(--bg-light);
+      color: var(--text-light);
+    }
+
+    /* Header compacto */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: inherit;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 16px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: transparent;
+      color: inherit;
+      font-size: 14px;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Botões otimizados */
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      background: var(--accent);
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    /* Status indicator */
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Controles do operador simplificados */
+    .controls {
+      background: rgba(255, 87, 34, 0.1);
+      padding: 12px;
+      margin: 8px auto;
+      max-width: 1200px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .control-group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .range-input {
+      width: 100px;
+      accent-color: var(--accent);
+    }
+
+    /* Área principal otimizada */
+    .main-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Script container com altura fixa para performance */
+    .script-container {
+      background: rgba(0,0,0,0.1);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+      min-height: 400px;
+      max-height: 60vh;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    body[data-theme="light"] .script-container {
+      background: rgba(255, 87, 34, 0.05);
+    }
+
+    .script-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: inherit;
+    }
+
+    .script-body {
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      background: rgba(255, 248, 245, 0.1);
+      padding: 16px;
+      border-radius: 6px;
+    }
+
+    /* Botões de ação */
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .action-btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent);
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      min-width: 120px;
+    }
+
+    .action-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .action-btn.primary {
+      background: linear-gradient(135deg, var(--accent), #ff9800);
+    }
+
+    /* Tabulação otimizada */
+    .tab-wrapper {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tab-text {
+      font-size: 11px;
+      font-weight: 600;
+      color: #00c853;
+      text-align: center;
+      max-width: 80px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tab-icon {
+      background: #00c853;
+      color: white;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      cursor: pointer;
+      border: none;
+    }
+
+    /* Barra de progresso */
+    .progress-bar {
+      width: 100%;
+      height: 4px;
+      background: rgba(0,0,0,0.2);
+      margin: 8px 0;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #ff9800);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Atalhos inferiores */
+    .shortcuts {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 16px;
+      margin-top: 20px;
+    }
+
+    .shortcuts a,
+    .shortcuts button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Modal simplificado */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+    }
+
+    .modal.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: var(--bg-dark);
+      color: var(--text-dark);
+      padding: 24px;
+      border-radius: 8px;
+      max-width: 400px;
+      width: 90%;
+      position: relative;
+    }
+
+    body[data-theme="light"] .modal-content {
+      background: var(--bg-light);
+      color: var(--text-light);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    /* Notas otimizadas */
+    .notes-panel {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      width: 300px;
+      max-width: calc(100vw - 32px);
+      background: rgba(0,0,0,0.9);
+      color: white;
+      border-radius: 8px;
+      padding: 16px;
+      display: none;
+      z-index: 999;
+    }
+
+    .notes-panel.active {
+      display: block;
+    }
+
+    .notes-toolbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .notes-toolbar button {
+      background: #333;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 4px 8px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .notes-editor {
+      min-height: 100px;
+      max-height: 200px;
+      overflow-y: auto;
+      background: #111;
+      border-radius: 4px;
+      padding: 8px;
+      border: 1px solid #333;
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .toolbar {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .search-input {
+        width: 100%;
+      }
+
+      .controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+
+      .script-container {
+        max-height: 50vh;
+      }
+    }
+
+    /* Otimizações de performance */
+    .script-container {
+      contain: layout style paint;
+    }
+
+    .action-buttons {
+      contain: layout;
+    }
+
+    /* Remove animações desnecessárias em dispositivos com preferência por movimento reduzido */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body data-role="operador">
+  <!-- Header simplificado e otimizado -->
+  <header class="header">
+    <div class="toolbar">
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 Pesquisar..." />
+      <button id="btnToggleTheme" class="btn btn-sm">🌗</button>
+      <button id="btnLogout" class="btn btn-sm">🚪 Sair</button>
+      <div class="status">
+        <span id="statusIcon">⚪</span>
+        <span id="statusText">Offline</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Controles simplificados -->
+  <div class="controls">
+    <div class="control-group">
+      <label>Texto:</label>
+      <input type="range" id="ctrlFontBody" class="range-input" min="14" max="24" step="1" value="18">
+    </div>
+    <div class="control-group">
+      <label>Botões:</label>
+      <input type="range" id="ctrlFontButtons" class="range-input" min="12" max="20" step="1" value="16">
+    </div>
+  </div>
+
+  <!-- Barra de progresso simplificada -->
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Conteúdo principal otimizado -->
+  <main class="main-content">
+    <div id="flow"></div>
+    <div id="globalActions" class="action-buttons"></div>
+  </main>
+
+  <!-- Modal simplificado -->
+  <div id="tabModal" class="modal">
+    <div class="modal-content">
+      <button id="closeModal" class="modal-close">&times;</button>
+      <h2>Tabulação</h2>
+      <p id="modalText"></p>
+    </div>
+  </div>
+
+  <!-- Atalhos otimizados -->
+  <div class="shortcuts">
+    <a href="tabulacoes.html">📑 Tabulações</a>
+    <a href="situacoes.html">📝 Situações</a>
+    <a href="canais.html">☎️ Canais</a>
+    <button id="noteToggle">📝 Notas</button>
+  </div>
+
+  <!-- Painel de notas otimizado -->
+  <div id="notePanel" class="notes-panel">
+    <div class="notes-toolbar">
+      <button onclick="formatNote('bold')"><b>B</b></button>
+      <button onclick="formatNote('italic')"><i>I</i></button>
+      <button onclick="formatNote('underline')"><u>U</u></button>
+      <button id="noteClose">✕</button>
+    </div>
+    <div id="noteEditor" class="notes-editor" contenteditable="true"></div>
+  </div>
+
+  <!-- Scripts otimizados -->
+  <script src="roteiro-otimizado.js"></script>
+
+  <script type="module">
+    import { auth, db } from "./firebase.js";
+    import { doc, getDoc, setDoc, updateDoc, serverTimestamp, onSnapshot }
+      from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+    import { onAuthStateChanged, signOut }
+      from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+    // Cache para otimização
+    const cache = new Map();
+    let heartbeatInterval;
+    let statusRef;
+
+    // UI otimizada
+    const statusIcon = document.getElementById("statusIcon");
+    const statusText = document.getElementById("statusText");
+    
+    function setStatusUI(online) {
+      statusIcon.textContent = online ? "🟢" : "⚪";
+      statusText.textContent = online ? "Online" : "Offline";
+    }
+
+    // Notas otimizadas
+    const noteToggle = document.getElementById("noteToggle");
+    const notePanel = document.getElementById("notePanel");
+    const noteEditor = document.getElementById("noteEditor");
+    const noteClose = document.getElementById("noteClose");
+
+    noteToggle?.addEventListener("click", () => notePanel.classList.toggle("active"));
+    noteClose?.addEventListener("click", () => notePanel.classList.remove("active"));
+
+    window.formatNote = (cmd) => {
+      document.execCommand(cmd, false, null);
+      saveNotes();
+    };
+
+    let noteDocRef = null;
+    let saveTimeout;
+
+    async function saveNotes() {
+      if (!noteDocRef) return;
+      
+      // Debounce para evitar muitas escritas
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(async () => {
+        try {
+          await setDoc(noteDocRef, {
+            conteudo: noteEditor.innerHTML,
+            atualizado: new Date().toISOString()
+          }, { merge: true });
+        } catch (e) {
+          console.error("Erro ao salvar nota:", e);
+        }
+      }, 1000);
+    }
+
+    async function loadNotes() {
+      if (!noteDocRef) return;
+      try {
+        const snap = await getDoc(noteDocRef);
+        if (snap.exists()) {
+          noteEditor.innerHTML = snap.data().conteudo || "";
+        }
+      } catch (e) {
+        console.error("Erro ao carregar nota:", e);
+      }
+    }
+
+    noteEditor?.addEventListener("input", saveNotes);
+
+    // Autenticação otimizada
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      const nome = user.displayName || localStorage.getItem("operador") || "";
+      if (!nome) {
+        await signOut(auth);
+        window.location.href = "login.html";
+        return;
+      }
+
+      noteDocRef = doc(db, "anotacoes", user.uid);
+      loadNotes();
+
+      statusRef = doc(db, "status_online", nome);
+
+      // Verificar se bloqueado
+      try {
+        const snap = await getDoc(statusRef);
+        if (snap.exists() && snap.data().bloqueado) {
+          alert("Seu acesso foi bloqueado pelo administrador.");
+          await signOut(auth);
+          localStorage.removeItem("operador");
+          window.location.href = "login.html";
+          return;
+        }
+      } catch (e) {
+        console.error("Erro ao verificar status:", e);
+      }
+
+      // Marcar como online
+      try {
+        await setDoc(statusRef, {
+          nome,
+          uid: user.uid,
+          online: true,
+          forcarLogout: false,
+          conectadoEm: serverTimestamp(),
+          ultimoPing: serverTimestamp()
+        }, { merge: true });
+        setStatusUI(true);
+      } catch (e) {
+        console.error("Erro ao marcar online:", e);
+      }
+
+      // Heartbeat otimizado (reduzido para 45s)
+      heartbeatInterval = setInterval(() => {
+        updateDoc(statusRef, {
+          ultimoPing: serverTimestamp(),
+          online: true
+        }).catch(() => {});
+      }, 45000);
+
+      // Listener otimizado
+      let forced = false;
+      const unsubscribe = onSnapshot(statusRef, (snap) => {
+        if (!snap.exists()) return;
+        const data = snap.data();
+        setStatusUI(!!data.online);
+        
+        if (!forced && data.forcarLogout) {
+          forced = true;
+          alert("Você foi desconectado pelo administrador.");
+          window.location.href = "login.html";
+        }
+      });
+
+      // Cleanup otimizado
+      window.addEventListener("beforeunload", () => {
+        clearInterval(heartbeatInterval);
+        unsubscribe();
+      });
+
+      // Logout otimizado
+      document.getElementById("btnLogout")?.addEventListener("click", async () => {
+        try {
+          clearInterval(heartbeatInterval);
+          await updateDoc(statusRef, {
+            online: false,
+            desconectadoEm: serverTimestamp(),
+            forcarLogout: false
+          });
+        } catch (e) {
+          console.error("Erro no logout:", e);
+        }
+        
+        try {
+          await signOut(auth);
+        } catch (e) {
+          console.error("Erro ao deslogar:", e);
+        }
+        
+        localStorage.removeItem("operador");
+        window.location.href = "login.html";
+      });
+    });
+
+    // Tema otimizado
+    const themeBtn = document.getElementById("btnToggleTheme");
+    const savedTheme = localStorage.getItem("theme") || "dark";
+    document.body.dataset.theme = savedTheme;
+
+    themeBtn?.addEventListener("click", () => {
+      const currentTheme = document.body.dataset.theme;
+      const newTheme = currentTheme === "light" ? "dark" : "light";
+      document.body.dataset.theme = newTheme;
+      localStorage.setItem("theme", newTheme);
+    });
+
+    // Controles de fonte otimizados
+    function applyFontSettings() {
+      const bodySize = document.getElementById("ctrlFontBody").value;
+      const buttonSize = document.getElementById("ctrlFontButtons").value;
+
+      document.querySelectorAll(".script-body").forEach(el => {
+        el.style.fontSize = bodySize + "px";
+      });
+
+      document.querySelectorAll(".action-btn").forEach(el => {
+        el.style.fontSize = buttonSize + "px";
+      });
+
+      localStorage.setItem("fontSizeBody", bodySize);
+      localStorage.setItem("fontSizeButtons", buttonSize);
+    }
+
+    // Carregar configurações salvas
+    const savedBodySize = localStorage.getItem("fontSizeBody") || "18";
+    const savedButtonSize = localStorage.getItem("fontSizeButtons") || "16";
+    
+    document.getElementById("ctrlFontBody").value = savedBodySize;
+    document.getElementById("ctrlFontButtons").value = savedButtonSize;
+
+    document.getElementById("ctrlFontBody").addEventListener("input", applyFontSettings);
+    document.getElementById("ctrlFontButtons").addEventListener("input", applyFontSettings);
+
+    // Aplicar na carga
+    document.addEventListener("DOMContentLoaded", applyFontSettings);
+
+    // Barra de progresso otimizada
+    function updateProgress(percentage) {
+      const fill = document.getElementById("progressFill");
+      if (fill) {
+        fill.style.width = Math.max(0, Math.min(100, percentage)) + "%";
+      }
+    }
+
+    // Atalho de teclado otimizado
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        const voltarBtn = document.querySelector(".action-btn[data-action='voltar']");
+        if (voltarBtn) {
+          voltarBtn.click();
+        }
+      }
+    });
+
+    // Expor funções globais necessárias
+    window.updateProgress = updateProgress;
+    window.setStatusUI = setStatusUI;
+  </script>
+</body>
+</html>

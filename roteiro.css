@@ -1,0 +1,840 @@
+/* =========================
+  Temas
+========================= */
+:root {
+  /* Tema padrão (dark) */
+  --bg: #0f1113;
+  --panel: #15181b;
+  --panel-2: #1b2024;
+  --muted: #aab0b6;
+  --text: #f5f7fa;
+  --accent: #ff5722;
+  --accent-2: #ff5722;
+  --danger: #e53935;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html,
+body {
+  height: 100%;
+}
+
+/* ===== Tema Escuro ===== */
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(1200px 1200px at 110% -10%, #131e23 0%, transparent 60%),
+    radial-gradient(1200px 1200px at -10% 110%, #141e2b 0%, transparent 60%), var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== Tema Claro (laranja/branco) ===== */
+body[data-theme="light"] {
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #fafafa;
+  --muted: #555;
+  --text: #1a1a1a;
+  --accent: #ff5722; /* laranja vibrante */
+  --accent-2: #ff9800; /* laranja quente */
+  --danger: #d32f2f;
+  --shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+
+  background: radial-gradient(1000px 1000px at 110% -10%, #ffe0b2 0%, transparent 60%),
+    radial-gradient(1000px 1000px at -10% 110%, #fff3e0 0%, transparent 60%), var(--bg);
+}
+
+/* ===== Ajustes visuais para o tema claro ===== */
+body[data-theme="light"] .select {
+  background: #fff;
+  border: 1px solid #ddd;
+  color: #333;
+}
+
+body[data-theme="light"] .badge {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  color: #333;
+}
+body[data-theme="light"] .badge:hover {
+  background: #eee;
+  border-color: #ccc;
+}
+
+body[data-theme="light"] .btn {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  color: #333;
+}
+body[data-theme="light"] .btn:hover {
+  background: #f0f0f0;
+  border-color: #ccc;
+}
+body[data-theme="light"] .btn-primary {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-color: #ccc;
+  color: #1f1e1e;
+  text-shadow: none;
+}
+
+body[data-theme="light"] .chip {
+  background: #fff;
+  border: 1px solid #ddd;
+  color: #333;
+}
+body[data-theme="light"] .chip:hover {
+  border-color: var(--accent);
+  box-shadow: 0 3px 8px rgba(255, 87, 34, 0.25);
+}
+body[data-theme="light"] .chip.selected {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #fff;
+  border: none;
+}
+
+body[data-theme="light"] .screen {
+  background: linear-gradient(180deg, #fff 0%, #fafafa 100%);
+  border: 1px solid #ddd;
+  color: #333;
+}
+
+body[data-theme="light"] .script {
+  color: #444;
+}
+
+body[data-theme="light"] .progressbar {
+  background: #eee;
+  box-shadow: inset 0 0 0 1px #ddd;
+}
+
+/* =========================
+   Layout básico
+========================= */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(10px, 2vw, 24px);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+header h1 {
+  font-size: clamp(20px, 2.5vw, 26px);
+  color: var(--accent);
+  letter-spacing: .3px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.select {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #272c31;
+  background: #0f1418;
+  color: var(--text);
+  outline: none;
+}
+
+.badge {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #21272d;
+  color: var(--text);
+  border: 1px solid #2a3138;
+  cursor: pointer;
+  transition: transform .08s ease, background .2s ease, border-color .2s ease;
+}
+.badge:hover {
+  background: #263039;
+  border-color: #35424e;
+  transform: translateY(-1px);
+}
+
+/* =========================
+   Progresso
+========================= */
+.progress {
+  margin: 10px 0 32px;
+} /* espaçamento maior entre barra e quadro */
+.progressbar {
+  height: 10px;
+  border-radius: 999px;
+  background: #1a2025;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px #222a31;
+}
+#bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width .35s ease;
+}
+.progress-text {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* =========================
+   Screens & conteúdo
+========================= */
+.screen {
+  position: relative;
+  background: linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%);
+  border: 1px solid #22292f;
+  border-radius: 16px;
+  padding: 18px 16px 14px;
+  margin: 10px 0;
+  box-shadow: var(--shadow);
+  display: none;
+}
+.screen.active {
+  display: block;
+}
+
+.title {
+  font-weight: 700;
+  font-size: clamp(16px, 2vw, 20px);
+  margin-bottom: 8px;
+}
+
+.script {
+  color: #dce3ea;
+  line-height: 1.55;
+  font-size: 15px;
+}
+
+/* (REMOVIDO) .actions — os botões não ficam mais dentro do quadro */
+
+/* =========================
+   Chips de seleção
+========================= */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 6px 0 14px;
+}
+
+.chip {
+  border: 1px solid #2a333b;
+  background: linear-gradient(180deg, #141a1f 0%, #0f1418 100%);
+  color: var(--text);
+  padding: 10px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 4px 10px rgba(0, 200, 83, 0.25);
+}
+
+.chip.selected {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #06140b;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 0 0 2px rgba(200, 147, 0, 0.25);
+}
+
+/* =========================
+   Botões (container externo)
+========================= */
+#globalActions,
+.global-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 0 6px; /* abaixo do quadro, centralizado */
+  flex-wrap: wrap;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid #2a3138;
+  background: #172028;
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform .08s ease, background .2s ease, border-color .2s ease;
+  font-weight: 600;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  background: #1c2731;
+  border-color: #36424e;
+}
+.btn-primary {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border: none;
+  color: #07150d;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+.btn-primary:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Painel ADM */
+.adm {
+  position: fixed;
+  top: 0;
+  right: -420px;
+  width: 420px;
+  height: 100%;
+  background: #f7f9fb; /* fundo claro */
+  color: #222;
+  box-shadow: -4px 0 25px rgba(0, 0, 0, 0.25);
+  padding: 20px;
+  transition: right 0.3s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  z-index: 9999;
+  font-family: "Segoe UI", Roboto, sans-serif;
+  border-left: 4px solid #0077c8; /* azul primário */
+}
+
+.adm.open {
+  right: 0;
+}
+
+.adm header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #0077c8;
+}
+
+.adm label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 8px 0 4px;
+  color: #333;
+}
+
+/* Inputs e textarea */
+.adm input,
+.adm textarea,
+.adm select {
+  width: 100%;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: #fff;
+  color: #222;
+  font-size: 0.9rem;
+  transition: border 0.2s;
+}
+
+.adm input:focus,
+.adm textarea:focus {
+  border-color: #0077c8;
+  outline: none;
+}
+
+/* Visual para editar o texto */
+.adm-toolbar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.adm-toolbar button {
+  flex: 1;
+  padding: 6px;
+  border: 1px solid #ccc;
+  background: #f5f5f5;
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+.adm-toolbar button:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent-2);
+}
+
+/* Tabs */
+.adm .tabs {
+  display: flex;
+  margin-bottom: 10px;
+}
+
+.adm .tab {
+  flex: 1;
+  background: #eaf3fa;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #0077c8;
+  border-radius: 6px 6px 0 0;
+  transition: all 0.2s ease;
+}
+
+.adm .tab.active {
+  background: #0077c8;
+  color: #fff;
+}
+
+/* Conteúdo de aba */
+.adm .tab-content {
+  display: none;
+}
+.adm .tab-content.active {
+  display: block;
+}
+
+/* Footer */
+.adm-footer {
+  margin-top: auto;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* Botões pequenos */
+.adm .btn-mini {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.adm .btn-mini.primary {
+  background: #0077c8;
+  color: #fff;
+}
+.adm .btn-mini.primary:hover {
+  background: #005fa3;
+  transform: scale(1.05);
+}
+
+.adm .btn-mini.danger {
+  background: #e74c3c;
+  color: #fff;
+}
+.adm .btn-mini.danger:hover {
+  background: #c0392b;
+  transform: scale(1.05);
+}
+
+.adm .btn-mini:hover {
+  background: #ddd;
+}
+
+/* Grupo com botões de incremento/decremento */
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-group input {
+  flex: 1;
+}
+
+.btn-step {
+  background: #eaf3fa;
+  border: 1px solid #0077c8;
+  color: #0077c8;
+  font-size: 1rem;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-step:hover {
+  background: #0077c8;
+  color: #fff;
+}
+
+/* ===== Ajuste para ícone + texto de tabulação ===== */
+.tab-wrapper {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column; /* texto em cima do ícone */
+  align-items: center;
+  gap: 4px;
+}
+
+.tab-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: #00c853;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.tab-icon:hover {
+  transform: translateY(-1px) scale(1.03);
+  filter: saturate(1.2);
+}
+.tab-icon:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* halo animado ao focar */
+.tab-icon::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.45);
+  animation: pulse 2.2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(0, 230, 118, 0);
+  }
+}
+
+/* =========================
+   Modal de Tabulação (JS injeta HTML)
+========================= */
+#tabModal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(3px);
+  z-index: 1200;
+  animation: fadeInModal .25s ease both;
+}
+#tabModal .rt-modal__content {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.96);
+  background: linear-gradient(180deg, #12181d 0%, #0f1418 100%);
+  border: 1px solid #22303a;
+  width: min(132vw, 600px);
+  border-radius: 16px;
+  padding: 18px 16px 16px;
+  box-shadow: var(--shadow);
+  animation: scaleIn .22s ease .03s both;
+  text-align: center;
+}
+#tabModal .rt-modal__icon {
+  width: 56px;
+  height: 56px;
+  margin: 4px auto 10px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(120% 120% at 20% 20%, var(--accent-2), var(--accent));
+  color: #06140b;
+  font-weight: 900;
+  font-size: 26px;
+  box-shadow: 0 8px 18px rgba(0, 230, 118, 0.35);
+}
+#tabModal h2 {
+  margin: 6px 0 6px;
+  font-size: 18px;
+  color: #d8ffea;
+}
+#tabModal p {
+  margin: 6px 0 14px;
+  color: #cfe1d9;
+  line-height: 1.5;
+  font-size: 25px;
+}
+#tabModal .rt-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+#tabModal .rt-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid #26303a;
+  background: #141a1f;
+  color: #c9d3dc;
+  cursor: pointer;
+}
+#tabModal .rt-close:hover {
+  background: #172027;
+}
+
+@keyframes fadeInModal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* =========================
+   Editor de botões do ADM
+========================= */
+.btn-edit {
+  display: flex;
+  gap: 6px;
+  margin: 6px 0;
+  align-items: center;
+}
+.btn-edit input[type="text"] {
+  flex: 1;
+}
+
+/* =========================
+   Alerta temporário (fora do quadro)
+========================= */
+.tab-alert {
+  position: relative;
+  top: 6px;
+  left: 382px; /* posição final */
+  background: #fffae0;
+  border: 1px solid #f5d742; /* borda laranja */
+  color: #333;
+  font-size: 16px;
+  padding: 14px 12px;
+  border-radius: 6px;
+  display: inline-block; /* 🔑 largura acompanha o texto */
+  white-space: nowrap; /* 🔑 impede quebra de linha */
+  text-align: center;
+  opacity: 0;
+  transform: translateX(-200px);
+  transition: opacity 0.6s ease, transform 1.5s ease;
+}
+
+.tab-alert.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.tab-alert.hide {
+  opacity: 0;
+  transform: translateX(-200px);
+}
+
+/* =========================
+   Responsividade
+========================= */
+/* Telas padrão: 1280x1024 */
+@media (max-width: 1280px) {
+  .container {
+    max-width: 1100px;
+    padding: 16px;
+  }
+  header h1 {
+    font-size: clamp(18px, 2.2vw, 22px);
+  }
+  .title {
+    font-size: clamp(15px, 1.8vw, 18px);
+  }
+}
+
+/* Telas menores (laptops 1024px) */
+@media (max-width: 1024px) {
+  .container {
+    max-width: 940px;
+    padding: 14px;
+  }
+  .toolbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+.script {
+  padding: 20px; /* espaço interno */
+  line-height: 1.5; /* melhora a leitura */
+}
+
+/* =========================
+   Atalhos inferiores (mesmo visual dos chips Ativo/Receptivo)
+========================= */
+.bottom-shortcuts {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(12px, 2.5vh, 22px);
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 2000;
+}
+
+@supports (padding: env(safe-area-inset-bottom)) {
+  .bottom-shortcuts {
+    bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Botões como chips */
+.bottom-shortcuts a,
+.bottom-shortcuts button#noteToggle {
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #333;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all .25s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* Tema escuro (pílula invertida) */
+body:not([data-theme="light"]) .bottom-shortcuts a,
+body:not([data-theme="light"]) .bottom-shortcuts button#noteToggle {
+  border: 1px solid #2a333b;
+  background: linear-gradient(180deg, #141a1f 0%, #0f1418 100%);
+  color: var(--text);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* Hover */
+.bottom-shortcuts a:hover,
+.bottom-shortcuts button#noteToggle:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border: none;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+/* Estado selecionado/ativo */
+.bottom-shortcuts a.selected,
+.bottom-shortcuts button#noteToggle.selected {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border: none;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* =========================
+   Painel de Notas (sidebar à esquerda)
+========================= */
+#notePanel {
+  position: fixed;
+  top: 80px;
+  left: -380px; /* fica totalmente fora da tela */
+  width: 360px;
+  height: 90%;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.35);
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  flex-direction: column;
+  transition: left 0.3s ease-in-out;
+  z-index: 3500;
+}
+
+#notePanel.active {
+  left: 0; /* desliza e aparece */
+}
+
+/* Toolbar */
+#noteToolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.2);
+}
+#noteToolbar button {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text);
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+#noteToolbar button:hover {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #fff;
+  border: none;
+}
+/* B, I, U, Lista = expansivos */
+#noteToolbar button:not(#noteClose) {
+  flex: 1;
+}
+/* X compacto */
+#noteClose {
+  flex: 0 0 auto;
+  width: 32px;
+}
+
+/* Editor */
+#noteEditor {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.5;
+}
+#noteEditor:empty::before {
+  content: "Digite suas notas aqui...";
+  color: var(--muted);
+  font-style: italic;
+}
